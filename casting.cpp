@@ -20,10 +20,10 @@ int main()
     }
 
     // Demonstrating the use of float, double, and long double literals
-    float f = 3.14;
-    std::cout << "The value of the float 3.14 is " << sizeof(f) << std::endl;
-    std::cout << "The value of the float 3.14f is " << sizeof(3.14f) << std::endl;
-    std::cout << "The value of the float 3.14l is " << sizeof(3.14l) << std::endl;
+    float f = 3.14f;
+    std::cout << "The size of float f (3.14f) is " << sizeof(f) << " bytes" << std::endl;
+    std::cout << "The size of double 3.14 is " << sizeof(3.14) << " bytes" << std::endl;
+    std::cout << "The size of long double 3.14l is " << sizeof(3.14l) << " bytes" << std::endl;
 
     // Demonstrating the use of reference variables
     int x = 10;
@@ -32,14 +32,14 @@ int main()
     std::cout << "The value of ref is " << ref << std::endl;
 
     // Demonstrating the use of C-style casting
-    float num1 = 10.5;
+    float num1 = 10.5f;
     int CastedNum = (int)num1; // C-style cast
     // (int)num1 is also equal to int(num1)
     std::cout << "The value of num1 is " << num1 << std::endl;
     std::cout << "The value of CastedNum is " << CastedNum << std::endl;
 
     // Demonstrating the use of C++-style casting
-    float num2 = 20.5;
+    float num2 = 20.5f;
     int CastedNum2 = static_cast<int>(num2); // C++-style cast
     std::cout << "The value of num2 is " << num2 << std::endl;
     std::cout << "The value of CastedNum2 is " << CastedNum2 << std::endl;

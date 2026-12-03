@@ -2,11 +2,20 @@
 
 int main()
 {
-    int num1, num2;
+    int num1 = 0, num2 = 0;
     std::cout << "Enter the first number: " << std::endl;
-    std::cin >> num1;
+    if (!(std::cin >> num1))
+    {
+        std::cerr << "Invalid input. Please enter an integer." << std::endl;
+        return 1;
+    }
+
     std::cout << "Enter the second number: " << std::endl;
-    std::cin >> num2;
+    if (!(std::cin >> num2))
+    {
+        std::cerr << "Invalid input. Please enter an integer." << std::endl;
+        return 1;
+    }
 
     if (num1 == num2)
     {
@@ -18,7 +27,7 @@ int main()
     }
     else
     {
-        std::cout << "The second number " << num2 << " is greater than the first number " <<num1 <<"." << std::endl;
+        std::cout << "The second number " << num2 << " is greater than the first number " << num1 << "." << std::endl;
     }
 
     return 0;

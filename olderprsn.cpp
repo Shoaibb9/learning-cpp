@@ -1,20 +1,26 @@
+#include <cctype>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <string_view>
-#include <cctype>
-#include <sstream>
 
 bool isValidName(std::string_view name)
 {
+    bool hasLetter = false;
     for (char character : name)
     {
-        if (std::isalpha(static_cast<unsigned char>(character)))
+        unsigned char uc = static_cast<unsigned char>(character);
+        if (std::isalpha(uc))
         {
-            return true;
+            hasLetter = true;
+        }
+        else if (character != ' ' && character != '-' && character != '\'')
+        {
+            return false;
         }
     }
 
-    return false;
+    return hasLetter;
 }
 
 bool readAge(int& age)
@@ -30,28 +36,28 @@ bool readAge(int& age)
     return (ageInput >> age) && age >= 0 && !(ageInput >> extraCharacter);
 }
 
-void printOldernga( std::string_view name1, std::string_view name2, int age1, int age2)
+void printOlderPerson(std::string_view name1, std::string_view name2, int age1, int age2)
 {
-    if(age1 == age2)
+    if (age1 == age2)
     {
         std::cout << "Both guys, " << name1 << " (" << age1 << ") and " << name2 << " (" << age2 << ") are of same age.\n";
     }
-    else if(age1 > age2)
+    else if (age1 > age2)
     {
-        std::cout << name1 << " (age " << age1 << ") is older than " << name2 << " (age " << age2 << ") .\n";
+        std::cout << name1 << " (age " << age1 << ") is older than " << name2 << " (age " << age2 << ").\n";
     }
-    else if (age1 < age2)
+    else
     {
-        std::cout << name2 << " (age " << age2 << ") is older than " << name1 << " (age " << age1 << ") .\n";
+        std::cout << name2 << " (age " << age2 << ") is older than " << name1 << " (age " << age1 << ").\n";
     }
-    
 }
+
 int main()
 {
     std::string name1, name2;
-    int age1, age2;
+    int age1 = 0, age2 = 0;
 
-    std::cout << "Enter the name of the the first person: \n";
+    std::cout << "Enter the name of the first person: \n";
     if (!std::getline(std::cin, name1) || !isValidName(name1))
     {
         std::cout << "Wrong input.\n";
@@ -79,8 +85,7 @@ int main()
         return 1;
     }
 
-    printOldernga(name1,name2,age1,age2);
+    printOlderPerson(name1, name2, age1, age2);
 
-    
     return 0;
 }

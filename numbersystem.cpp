@@ -1,9 +1,9 @@
 #include <bitset>
 #include <cctype>
 #include <cstdint>
-#include <iomanip>
 #include <iostream>
 #include <limits>
+#include <sstream>
 #include <string>
 
 void printConversions(std::int32_t number)
@@ -40,13 +40,40 @@ void printConversions(std::int32_t number)
     }
 }
 
+std::string trimWhitespace(const std::string& text)
+{
+    std::size_t start = 0;
+    while (start < text.size() && std::isspace(static_cast<unsigned char>(text[start])))
+    {
+        ++start;
+    }
+
+    std::size_t end = text.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(text[end - 1])))
+    {
+        --end;
+    }
+
+    return text.substr(start, end - start);
+}
+
 bool readDecimal(std::int32_t& number)
 {
-    std::string input;
-    std::getline(std::cin, input);
+    std::string rawInput;
+    if (!std::getline(std::cin, rawInput))
+    {
+        return false;
+    }
 
-    std::size_t parsedCharacters;
-    std::int64_t value;
+    std::string input = trimWhitespace(rawInput);
+    if (input.empty())
+    {
+        std::cout << "Invalid input. Please enter an integer.\n";
+        return false;
+    }
+
+    std::size_t parsedCharacters = 0;
+    std::int64_t value = 0;
     try
     {
         value = std::stoll(input, &parsedCharacters, 10);
@@ -79,19 +106,30 @@ bool readDecimal(std::int32_t& number)
 bool parseReverse(std::uint32_t& number)
 {
     std::cout << "Choose source base (2, 8, or 16): ";
-    int base;
-    std::cin >> base;
+    std::string baseLine;
+    if (!std::getline(std::cin, baseLine))
+    {
+        return false;
+    }
 
-    if (!std::cin || (base != 2 && base != 8 && base != 16))
+    std::istringstream baseStream(baseLine);
+    int base = 0;
+    char extra = '\0';
+    if (!(baseStream >> base) || (baseStream >> extra) ||
+        (base != 2 && base != 8 && base != 16))
     {
         std::cout << "Invalid base. Choose 2, 8, or 16.\n";
         return false;
     }
 
-    std::string input;
+    std::string rawInput;
     std::cout << "Enter the value: ";
-    std::cin >> input;
+    if (!std::getline(std::cin, rawInput))
+    {
+        return false;
+    }
 
+    std::string input = trimWhitespace(rawInput);
     if (input.empty())
     {
         std::cout << "Invalid value.\n";
@@ -139,12 +177,6 @@ bool parseReverse(std::uint32_t& number)
     return true;
 }
 
-void clearInput()
-{
-    std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-}
-
 int main()
 {
     while (true)
@@ -155,12 +187,18 @@ int main()
         std::cout << "3. Exit\n";
         std::cout << "Choose an option: ";
 
-        int option;
-        std::cin >> option;
-
-        if (!std::cin)
+        std::string optionLine;
+        if (!std::getline(std::cin, optionLine))
         {
-            clearInput();
+            std::cout << "\nGoodbye!\n";
+            break;
+        }
+
+        std::istringstream optionStream(optionLine);
+        int option = 0;
+        char extra = '\0';
+        if (!(optionStream >> option) || (optionStream >> extra))
+        {
             std::cout << "Invalid option.\n";
             continue;
         }
@@ -173,28 +211,34 @@ int main()
 
         if (option == 1)
         {
-            clearInput();
             std::cout << "Enter a decimal integer: ";
 
-            std::int32_t number;
+            std::int32_t number = 0;
             if (readDecimal(number))
             {
                 printConversions(number);
             }
+            else if (std::cin.eof())
+            {
+                std::cout << "\nGoodbye!\n";
+                break;
+            }
         }
         else if (option == 2)
         {
-            clearInput();
-            std::uint32_t number;
+            std::uint32_t number = 0;
             if (parseReverse(number))
             {
-                std::cout << "\nDecimal: " << number << '\n';
                 printConversions(static_cast<std::int32_t>(number));
+            }
+            else if (std::cin.eof())
+            {
+                std::cout << "\nGoodbye!\n";
+                break;
             }
         }
         else
         {
-            clearInput();
             std::cout << "Invalid option. Choose 1, 2, or 3.\n";
         }
     }

@@ -10,7 +10,7 @@ int main()
        Here, we create integer and floating-point variables.
     */
     int a = 47;
-    float b = 20.67;
+    float b = 20.67f;
 
     // Add the two values together and store the result.
     float result = a + b;

@@ -1,28 +1,49 @@
 #include <iostream>
+#include <string>
 
 int main()
 {
     // Declare variables to store the student's information.
-    char student_name[100];
-    float math, physics, chemistry;
-    int student_id;
+    std::string student_name;
+    float math = 0.0f, physics = 0.0f, chemistry = 0.0f;
+    int student_id = 0;
 
     // Get the student's name.
     std::cout << "Enter the name of the Candidate:" << std::endl;
-    std::cin.getline(student_name, 100);
+    if (!std::getline(std::cin, student_name) || student_name.empty())
+    {
+        std::cerr << "Invalid candidate name entered." << std::endl;
+        return 1;
+    }
 
     // Get the student's ID.
     std::cout << "Enter the id of the student:" << std::endl
               << "1607051-";
-    std::cin >> student_id;
+    if (!(std::cin >> student_id) || student_id < 0)
+    {
+        std::cerr << "Invalid student ID entered." << std::endl;
+        return 1;
+    }
 
     // Get the marks for each subject.
     std::cout << "Enter the marks candidate recieved in Math" << std::endl;
-    std::cin >> math;
+    if (!(std::cin >> math))
+    {
+        std::cerr << "Invalid marks entered for Math." << std::endl;
+        return 1;
+    }
     std::cout << "Enter the marks candidate recieved in Physics" << std::endl;
-    std::cin >> physics;
+    if (!(std::cin >> physics))
+    {
+        std::cerr << "Invalid marks entered for Physics." << std::endl;
+        return 1;
+    }
     std::cout << "Enter the marks candidate recieved in Chemistry" << std::endl;
-    std::cin >> chemistry;
+    if (!(std::cin >> chemistry))
+    {
+        std::cerr << "Invalid marks entered for Chemistry." << std::endl;
+        return 1;
+    }
 
     // Validate that all marks are in the valid range (0 to 100).
     if (math < 0 || math > 100 || physics < 0 || physics > 100 || chemistry < 0 || chemistry > 100)
@@ -36,12 +57,12 @@ int main()
     std::cout << "Student ID: 1607051-" << student_id << std::endl;
 
     // Calculate the average percentage after reading the marks.
-    const float percentage = (math + physics + chemistry) / 3.0;
+    const float percentage = (math + physics + chemistry) / 3.0f;
 
     // Check if the student has failed in any subject.
     if (math < 36 || physics < 36 || chemistry < 36)
     {
-        std::cout << "Candidate has failed to pass the GP-Engineering Examination!." << std::endl
+        std::cout << "Candidate has failed to pass the GP-Engineering Examination!" << std::endl
                   << "Hence the report card for the candidate cannot be generated." << std::endl;
         return 0;
     }
@@ -49,7 +70,7 @@ int main()
     // If the student passed all subjects, show the overall result.
     else
     {
-        std::cout << "Candidate has passed the GP-Engineering Examination!." << std::endl
+        std::cout << "Candidate has passed the GP-Engineering Examination!" << std::endl
                   << "The Candidate has scored " << percentage << "% in the Examination." << std::endl;
     }
 
